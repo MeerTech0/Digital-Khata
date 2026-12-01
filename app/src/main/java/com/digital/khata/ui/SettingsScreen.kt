@@ -125,7 +125,7 @@ fun SettingsScreen(padding: PaddingValues) {
                         Text("📒 " + Lang.t("about"), fontWeight = FontWeight.SemiBold)
                         Spacer(Modifier.height(6.dp))
                         Text(
-                            "Digital Khata v1.0.0\nHar udhaar safe, har customer ka balance turant.\n\nDigital Khata By Sameer · Created by Onyz Team",
+                            "Digital Khata v1.0.1\nHar udhaar safe, har customer ka balance turant.\n\nDigital Khata By Sameer · Created by Onyz Team",
                             fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }

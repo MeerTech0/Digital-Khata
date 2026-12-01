@@ -138,6 +138,7 @@ fun TxnDialog(type: String, preselect: String?, onDismiss: () -> Unit) {
     var note by remember { mutableStateOf("") }
     var err by remember { mutableStateOf("") }
     var pickerOpen by remember { mutableStateOf(false) }
+    var addNewOpen by remember { mutableStateOf(false) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -188,6 +189,9 @@ fun TxnDialog(type: String, preselect: String?, onDismiss: () -> Unit) {
             title = { Text(Lang.t("choose_customer")) },
             text = {
                 Column {
+                    TextButton(onClick = { pickerOpen = false; addNewOpen = true }) {
+                        Text("＋ " + Lang.t("new_customer"), modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.primary)
+                    }
                     customers.filter { !it.archived }.forEach { c ->
                         TextButton(onClick = { customerId = c.id; pickerOpen = false }) {
                             Text(c.name, modifier = Modifier.fillMaxWidth())
@@ -198,5 +202,8 @@ fun TxnDialog(type: String, preselect: String?, onDismiss: () -> Unit) {
             confirmButton = {},
             dismissButton = { TextButton(onClick = { pickerOpen = false }) { Text(Lang.t("cancel")) } }
         )
+    }
+    if (addNewOpen) {
+        com.digital.khata.ui.CustomerDialog(customer = null, onDismiss = { addNewOpen = false })
     }
 }

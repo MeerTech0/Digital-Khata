@@ -61,6 +61,7 @@ fun CustomersScreen(padding: PaddingValues) {
     }
 
     Scaffold(
+        modifier = Modifier.padding(padding),
         containerColor = MaterialTheme.colorScheme.background,
         floatingActionButton = {
             FloatingActionButton(onClick = { showAdd = true }) {
@@ -68,13 +69,19 @@ fun CustomersScreen(padding: PaddingValues) {
             }
         }
     ) { p2 ->
-        Column(Modifier.fillMaxSize().padding(padding).padding(p2)) {
+        Column(Modifier.fillMaxSize().padding(p2)) {
             Text(Lang.t("customers"), fontSize = 26.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(20.dp, 16.dp, 20.dp, 10.dp))
             OutlinedTextField(
                 query, { query = it },
                 label = { Text(Lang.t("search")) }, singleLine = true,
                 modifier = Modifier.fillMaxWidth().padding(20.dp, 0.dp, 20.dp, 10.dp)
             )
+            Button(
+                onClick = { showAdd = true },
+                modifier = Modifier.fillMaxWidth().height(54.dp).padding(20.dp, 0.dp, 20.dp, 10.dp)
+            ) {
+                Text("＋ " + Lang.t("new_customer"), fontSize = 16.sp)
+            }
             val list = customers.filter { !it.archived || query.isNotBlank() }
                 .filter { query.isBlank() || it.name.contains(query, true) || it.phone.contains(query) }
                 .sortedBy { it.name.lowercase() }
@@ -122,7 +129,7 @@ fun CustomersScreen(padding: PaddingValues) {
 }
 
 @Composable
-private fun CustomerDialog(customer: Customer?, onDismiss: () -> Unit) {
+fun CustomerDialog(customer: Customer?, onDismiss: () -> Unit) {
     var name by remember { mutableStateOf(customer?.name ?: "") }
     var phone by remember { mutableStateOf(customer?.phone ?: "") }
     var note by remember { mutableStateOf(customer?.note ?: "") }
