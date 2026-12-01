@@ -1,0 +1,15 @@
+Digital Khata — kirana store ke liye asaan udhaar/jama ledger.
+
+Har udhaar safe, har customer ka balance turant.
+
+Features:
+- Customer khata: udhaar likhein, jama likhein — balance automatic
+- Dashboard: aaj ka udhaar, aaj ki jama, total outstanding
+- WhatsApp reminder — ek tap mein customer ko yaad dilayein
+- Mahana report + top debtors
+- 100% offline chalta hai — internet optional
+- Cloud backup & restore (data safe)
+- PIN lock — aapka khata sirf aapka
+- Roman Urdu + English
+
+Digital Khata By Sameer · Created by Onyz Team.
